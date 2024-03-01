@@ -48,4 +48,5 @@ public class SubsetSumBag {
     		return subsetSum(set, newTargetSum, index) || subsetSum(set, targetSum, index + 1);
     	}
     }
+    
 }
