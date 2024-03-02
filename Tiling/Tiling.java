@@ -5,7 +5,7 @@ package Tiling;
 
 public class Tiling {
 	public static void main(String[] args) {
-  	String result = square(5, 16, 20);
+  	String result = square(3, 5, 2);
   	System.out.println(result);
   }
   
@@ -17,11 +17,19 @@ public class Tiling {
   	//Marks the provided x and y coordinate to true to indicate that the coordinate in the square has a removed(missing) tile
   	square[x][y] = true;
   	
+  	//Initializes the variable coordinatesAndTruthVal with the string representation of the square with each coordinate represented with a truth value (true indicates "filled" or the 1 "missing tile"; false represents "not filled")
+  	String coordinatesAndTruthVal = "Initial square: " + '\n';
+  	for (int i = 0; i < square.length; i++) {
+  		for (int j = 0; j < square.length; j++) {
+  			coordinatesAndTruthVal += String.valueOf(square[i][j]) + " ";
+  		}
+  		coordinatesAndTruthVal += '\n';
+  	}
   	
-  	//Calls the tiling method using the constructed square with size 2^n * 2^n and assigns into the variable "coordinatesAndTruthVal" the coordinates of all the filled 1x1 tiles in the square, in related groups of 3
-  	String coordinatesAndTruthVal = tiling(square, 0, 0, (int)(Math.pow(2, n))) + '\n';
+  	//Calls the tiling method to fill(tile) the constructed square with size 2^n * 2^n with L shaped tiles and assigns into the variable "coordinatesAndTruthVal" the coordinates of all the filled 1x1 tiles in the square, in related groups of 3
+  	coordinatesAndTruthVal += '\n' + "Tiling the entire square with L shaped tiles (showing tiled positions' coordinates): " + '\n' + tiling(square, 0, 0, (int)(Math.pow(2, n))) + '\n' + "Final Square: " + '\n';
   	
-  	//Adds to the variable "coordinateAndTruthVal" the string representation of the square with each coordinate represented with a truth value (true indicates "filled" or the 1 "missing tile"; false represents "not filled")
+  	//Adds to the variable coordinateAndTruthVal the string representation of the square with each coordinate represented with a truth value (true indicates "filled" or the 1 "missing tile"; false represents "not filled")
   	for (int i = 0; i < square.length; i++) {
   		for (int j = 0; j < square.length; j++) {
   			coordinatesAndTruthVal += String.valueOf(square[i][j]) + " ";
@@ -70,6 +78,9 @@ public class Tiling {
   	
   	//Recursive case
   	else {
+  		//Initializes the variable breakEntire to false, sets it to true whenever a 1x1 marked(true) tile within the square is found 
+  		boolean breakEntire = false;
+  		
   		//Finds the coordinate of the 1x1 tile in the square which is marked(true) in which that position(coordinate) cannot be placed with any tiles
   		int trueX = 0;
   		int trueY = 0;
@@ -79,9 +90,13 @@ public class Tiling {
   				if (square[p][q]) {
   					trueX = p;
   					trueY = q;
+  					breakEntire = true;
   					break;
   				}
   			}
+  			//Breaks the entire loop once the 1x1 marked(true) tile within the square is found 
+  			if (breakEntire)
+  				break;
   		}
   		
   		//Top left quadrant contains the marked(true) tile 
